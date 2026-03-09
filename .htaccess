@@ -1,0 +1,34 @@
+# ================================================================
+#  EduManager v2 – .htaccess Sécurité
+# ================================================================
+
+# Bloquer l'accès direct aux dossiers sensibles
+<FilesMatch "\.(sql|log|md|sh|env)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Empêcher la navigation dans les répertoires
+Options -Indexes
+
+# Bloquer l'accès direct à includes/
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Bloquer accès direct au dossier includes
+    RewriteRule ^includes/ - [F,L]
+
+    # Forcer le login si pas connecté (optionnel, géré par PHP)
+    # RewriteRule ^modules/ login.php [R,L]
+</IfModule>
+
+# Headers de sécurité
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Désactiver la signature du serveur
+ServerSignature Off

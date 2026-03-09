@@ -1,0 +1,3 @@
+# Bloquer tout accès direct à ce dossier
+Order Allow,Deny
+Deny from all
